@@ -80,7 +80,7 @@ public sealed class ExtensibilityTests
                     rule.Id, orderedSeries[0].Series,
                     orderedSeries[run.First].Timestamp, orderedSeries[run.Last].Timestamp,
                     run.Closing is { } c ? orderedSeries[c].Timestamp : orderedSeries[^1].Timestamp,
-                    run.Closing is null, trough.Value, trough.Timestamp, run.Length, required);
+                    run.Closing is null, trough.Value, trough.Timestamp, run.Length, required, PeakDirection.Lowest);
                 episodes.Add(episode);
 
                 if (episode.Qualifies)
