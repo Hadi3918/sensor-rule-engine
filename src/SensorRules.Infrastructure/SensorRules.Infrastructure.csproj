@@ -4,4 +4,8 @@
     <ProjectReference Include="..\SensorRules.Application\SensorRules.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
 </Project>
