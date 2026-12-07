@@ -1,13 +1,5 @@
-using Microsoft.Extensions.Logging.Abstractions;
-using SensorRules.Application.Ingestion;
-using SensorRules.Application.Rules;
 using SensorRules.Domain.Evaluation;
-using SensorRules.Domain.Ingestion;
-using SensorRules.Domain.Readings;
-using SensorRules.Domain.Rules;
-using SensorRules.Domain.Rules.Operators;
-using SensorRules.Infrastructure.Ingestion;
-using SensorRules.Infrastructure.Rules;
+using static SensorRules.Application.Tests.SuppliedData;
 
 namespace SensorRules.Application.Tests.Evaluation;
 
@@ -18,13 +10,6 @@ namespace SensorRules.Application.Tests.Evaluation;
 /// </summary>
 public sealed class SuppliedDataEvaluationTests
 {
-    private static readonly MetricLimits Limits = new(new Dictionary<string, ValueRange>
-    {
-        ["temperature"] = new(-50, 200),
-        ["pressure"] = new(0, 100),
-        ["vibration"] = new(-50, 50),
-    });
-
     [Fact]
     public async Task Classification_matches_the_independent_oracle()
     {
@@ -99,16 +84,4 @@ public sealed class SuppliedDataEvaluationTests
     }
 
     private static string Clock(DateTimeOffset value) => value.ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
-
-    private static async Task<(IReadOnlyList<SensorReading> Readings, RuleSet Rules)> LoadAsync()
-    {
-        var ingestion = await new IngestionPipeline(new ReadingValidator(Limits), NullLogger<IngestionPipeline>.Instance)
-            .RunAsync(new JsonlFileReadingSource(TestData.ReadingsPath));
-
-        var loader = new RuleSetLoader(new OperatorRegistry(BuiltInOperators.Create()), NullLogger<RuleSetLoader>.Instance);
-        var load = loader.Load(await new JsonFileRuleSource(TestData.RulesPath).LoadAsync());
-        load.Rejected.Should().BeEmpty();
-
-        return (ingestion.Readings, load.RuleSet);
-    }
 }

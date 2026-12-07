@@ -11,12 +11,7 @@ namespace SensorRules.Application.Tests.Ingestion;
 /// </summary>
 public sealed class SuppliedReadingsIngestionTests
 {
-    private static readonly MetricLimits Limits = new(new Dictionary<string, ValueRange>
-    {
-        ["temperature"] = new(-50, 200),
-        ["pressure"] = new(0, 100),
-        ["vibration"] = new(-50, 50),
-    });
+    private static MetricLimits Limits => SuppliedData.Limits;
 
     [Fact]
     public async Task Counts_match_the_profiled_input()
