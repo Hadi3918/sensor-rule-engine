@@ -33,6 +33,13 @@ public sealed class JsonlLineParserTests
     }
 
     [Theory]
+    [InlineData("""{"value": {"v": 1}}""", "object")]
+    [InlineData("""{"value": [1]}""", "array")]
+    [InlineData("""{"value": false}""", "boolean")]
+    public void Structured_values_are_described_by_their_json_kind(string line, string kind) =>
+        ((CandidateRecord)JsonlLineParser.Parse(1, line)).Candidate.Value.Should().Be(RawField.OfOther(kind));
+
+    [Theory]
     [InlineData("""{"deviceId": "PUMP-01", "metric": "temperature", "ts": "2025-06-01""")] // truncated, as on line 1201 of the supplied file
     [InlineData("not json")]
     [InlineData("""{"value": NaN}""")]

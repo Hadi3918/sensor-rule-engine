@@ -153,6 +153,36 @@ public sealed class RuleEngineTests
         results[1].UnacceptableCount.Should().Be(4, "state is tracked per series, not shared across devices");
     }
 
+    [Fact]
+    public void An_operator_that_is_neither_per_reading_nor_per_series_is_rejected_loudly()
+    {
+        var rule = Stateless(OperatorNames.GreaterThan, 70, "R-ODD") with { OperatorName = "Odd" };
+        var rules = new RuleSet([new BoundRule(rule, new UnsupportedOperator())]);
+
+        var act = () => _engine.EvaluateSeries(Pump01Temperature, Series((0, 80)), rules);
+
+        act.Should().Throw<InvalidOperationException>().WithMessage("*Odd*neither*");
+    }
+
+    [Fact]
+    public void Readings_of_another_series_are_rejected()
+    {
+        var other = Series(new SeriesKey("PUMP-02", "temperature"), (0, 80));
+
+        var act = () => _engine.EvaluateSeries(Pump01Temperature, other, RuleSet.Empty);
+
+        act.Should().Throw<ArgumentException>().WithMessage("*does not belong*");
+    }
+
+    private sealed class UnsupportedOperator : IRuleOperator
+    {
+        public string Name => "Odd";
+
+        public IReadOnlyList<string> ValidateDefinition(RuleParameters parameters) => [];
+
+        public string DescribeCondition(RuleParameters parameters) => "odd";
+    }
+
     private static RuleSet RuleSetOf(params Rule[] rules) =>
         new(rules.Select(rule => Registry.TryGet(rule.OperatorName, out var op)
             ? new BoundRule(rule, op)

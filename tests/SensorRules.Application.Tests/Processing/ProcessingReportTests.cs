@@ -1,4 +1,5 @@
-using SensorRules.Application.Processing;
+﻿using SensorRules.Application.Processing;
+using SensorRules.Application.Tests.Ingestion;
 using SensorRules.Infrastructure.Ingestion;
 using SensorRules.Infrastructure.Rules;
 
@@ -29,6 +30,7 @@ public sealed class ProcessingReportTests : IAsyncLifetime
         report["Rule violations"].Should().Be("202");
         report["Alerts generated"].Should().Be("4");
         report.Note.Should().BeNull();
+        report.Sections.SelectMany(s => s.Lines).Should().NotContain(l => l.Label == "Blank lines skipped", "the supplied file has none");
     }
 
     [Fact]
@@ -76,6 +78,24 @@ public sealed class ProcessingReportTests : IAsyncLifetime
             .Select(l => l.LastIndexOf(". ", StringComparison.Ordinal))
             .Distinct();
         valueColumns.Should().ContainSingle("values start in one column");
+    }
+
+    [Fact]
+    public async Task Blank_lines_are_counted_and_reported()
+    {
+        var outcome = await _database.ProcessAsync(
+            new InMemoryReadingSource(
+                InMemoryReadingSource.Line("PUMP-09", "temperature", "2025-06-01T08:00:00Z", 70, 1),
+                string.Empty,
+                "   ",
+                InMemoryReadingSource.Line("PUMP-09", "temperature", "2025-06-01T08:00:10Z", 71, 2)),
+            new InMemoryRuleSource());
+        var report = ProcessingReport.From(outcome, "in-memory");
+
+        report["Total lines read"].Should().Be("4");
+        report["Blank lines skipped"].Should().Be("2");
+        report["Parsed readings"].Should().Be("2");
+        report["Acceptable readings"].Should().Be("2", "no rules: nothing can be violated");
     }
 
     private Task<ProcessingOutcome> ProcessSuppliedFileAsync() =>
