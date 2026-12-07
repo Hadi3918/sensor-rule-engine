@@ -19,7 +19,12 @@ public sealed class ReadingValidationResult
 
     [MemberNotNullWhen(true, nameof(Reading))]
     [MemberNotNullWhen(false, nameof(Rejection))]
-    public bool IsValid => Reading is not null;
+    public bool IsValid => DetermineIsValid();
+
+    private bool DetermineIsValid()
+    {
+        return Reading is not null;
+    }
 
     public static ReadingValidationResult Valid(SensorReading reading) => new(reading, null);
 

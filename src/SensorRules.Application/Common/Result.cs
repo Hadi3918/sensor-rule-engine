@@ -20,10 +20,20 @@ public sealed class Result<T>
         Errors = errors;
     }
 
-    public bool IsSuccess => Errors.Count == 0;
+    public bool IsSuccess => DetermineIsSuccess();
+
+    private bool DetermineIsSuccess()
+    {
+        return Errors.Count == 0;
+    }
 
     /// <exception cref="InvalidOperationException">The request was invalid.</exception>
-    public T Value => IsSuccess ? _value! : throw new InvalidOperationException($"{ErrorTitle}: the request was invalid.");
+    public T Value => GetValue();
+
+    private T GetValue()
+    {
+        return IsSuccess ? _value! : throw new InvalidOperationException($"{ErrorTitle}: the request was invalid.");
+    }
 
     /// <summary>Summary of the failure, e.g. "Invalid aggregation request"; <c>null</c> on success.</summary>
     public string? ErrorTitle { get; }

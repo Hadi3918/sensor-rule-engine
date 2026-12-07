@@ -52,8 +52,18 @@ public sealed record SustainedEpisode(
     /// How long the condition is known to have held: from the first to the last reading beyond the threshold.
     /// The time until the closing reading is not counted, because the value may have dropped at any point in it.
     /// </summary>
-    public TimeSpan Duration => LastViolatingTs - StartTs;
+    public TimeSpan Duration => CalculateDuration();
+
+    private TimeSpan CalculateDuration()
+    {
+        return LastViolatingTs - StartTs;
+    }
 
     /// <summary>Whether the condition held long enough to be a violation (inclusive).</summary>
-    public bool Qualifies => Duration >= RequiredDuration;
+    public bool Qualifies => DetermineQualifies();
+
+    private bool DetermineQualifies()
+    {
+        return Duration >= RequiredDuration;
+    }
 }

@@ -8,15 +8,45 @@ namespace SensorRules.Domain.Entities;
 /// <param name="SourceLine">1-based line number in the input it came from (diagnostics only, not identity).</param>
 public sealed record SensorReading(ReadingKey Key, double Value, int SourceLine) : IEntity<ReadingKey>
 {
-    public ReadingKey Id => Key;
+    public ReadingKey Id => GetId();
 
-    public string DeviceId => Key.DeviceId;
+    private ReadingKey GetId()
+    {
+        return Key;
+    }
 
-    public string Metric => Key.Metric;
+    public string DeviceId => GetDeviceId();
 
-    public DateTimeOffset Timestamp => Key.Timestamp;
+    private string GetDeviceId()
+    {
+        return Key.DeviceId;
+    }
 
-    public long Seq => Key.Seq;
+    public string Metric => GetMetric();
 
-    public SeriesKey Series => Key.Series;
+    private string GetMetric()
+    {
+        return Key.Metric;
+    }
+
+    public DateTimeOffset Timestamp => GetTimestamp();
+
+    private DateTimeOffset GetTimestamp()
+    {
+        return Key.Timestamp;
+    }
+
+    public long Seq => GetSeq();
+
+    private long GetSeq()
+    {
+        return Key.Seq;
+    }
+
+    public SeriesKey Series => GetSeries();
+
+    private SeriesKey GetSeries()
+    {
+        return Key.Series;
+    }
 }

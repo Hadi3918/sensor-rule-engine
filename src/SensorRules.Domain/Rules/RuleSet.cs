@@ -7,7 +7,12 @@ namespace SensorRules.Domain.Rules;
 /// <summary>A rule paired with the operator that evaluates it. Only definitions the operator accepted are bound.</summary>
 public sealed record BoundRule(Rule Rule, IRuleOperator Operator)
 {
-    public RuleId Id => Rule.Id;
+    public RuleId Id => GetId();
+
+    private RuleId GetId()
+    {
+        return Rule.Id;
+    }
 }
 
 /// <summary>The loaded, validated rules. Immutable for the duration of a processing run.</summary>
@@ -33,7 +38,12 @@ public sealed class RuleSet
 
     public IReadOnlyList<BoundRule> Enabled { get; }
 
-    public int DisabledCount => All.Count - Enabled.Count;
+    public int DisabledCount => CalculateDisabledCount();
+
+    private int CalculateDisabledCount()
+    {
+        return All.Count - Enabled.Count;
+    }
 
     /// <summary>Enabled rules that apply to <paramref name="series"/>, in seed-file order.</summary>
     public IReadOnlyList<BoundRule> ApplicableTo(SeriesKey series) =>

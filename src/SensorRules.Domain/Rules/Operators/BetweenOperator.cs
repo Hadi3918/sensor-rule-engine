@@ -6,7 +6,12 @@ namespace SensorRules.Domain.Rules.Operators;
 /// <summary>Violated when <c>min ≤ value ≤ max</c> (both bounds inclusive).</summary>
 public sealed class BetweenOperator : IReadingOperator
 {
-    public string Name => OperatorNames.Between;
+    public string Name => GetName();
+
+    private string GetName()
+    {
+        return OperatorNames.Between;
+    }
 
     public IReadOnlyList<string> ValidateDefinition(RuleParameters parameters)
     {

@@ -28,5 +28,10 @@ public sealed record Rule(
         && string.Equals(Metric, series.Metric, StringComparison.Ordinal)
         && (DeviceId is null || string.Equals(DeviceId, series.DeviceId, StringComparison.Ordinal));
 
-    public string Scope => DeviceId is null ? $"{Metric} on all devices" : $"{DeviceId}/{Metric}";
+    public string Scope => GetScope();
+
+    private string GetScope()
+    {
+        return DeviceId is null ? $"{Metric} on all devices" : $"{DeviceId}/{Metric}";
+    }
 }

@@ -38,36 +38,76 @@ public abstract class ThresholdOperator : IReadingOperator
 
 public sealed class GreaterThanOperator : ThresholdOperator
 {
-    public override string Name => OperatorNames.GreaterThan;
+    public override string Name => GetName();
 
-    protected override string Symbol => ">";
+    private string GetName()
+    {
+        return OperatorNames.GreaterThan;
+    }
+
+    protected override string Symbol => GetSymbol();
+
+    private string GetSymbol()
+    {
+        return ">";
+    }
 
     protected override bool Compare(double value, double threshold) => value > threshold;
 }
 
 public sealed class GreaterThanOrEqualOperator : ThresholdOperator
 {
-    public override string Name => OperatorNames.GreaterThanOrEqual;
+    public override string Name => GetName();
 
-    protected override string Symbol => ">=";
+    private string GetName()
+    {
+        return OperatorNames.GreaterThanOrEqual;
+    }
+
+    protected override string Symbol => GetSymbol();
+
+    private string GetSymbol()
+    {
+        return ">=";
+    }
 
     protected override bool Compare(double value, double threshold) => value >= threshold;
 }
 
 public sealed class LessThanOperator : ThresholdOperator
 {
-    public override string Name => OperatorNames.LessThan;
+    public override string Name => GetName();
 
-    protected override string Symbol => "<";
+    private string GetName()
+    {
+        return OperatorNames.LessThan;
+    }
+
+    protected override string Symbol => GetSymbol();
+
+    private string GetSymbol()
+    {
+        return "<";
+    }
 
     protected override bool Compare(double value, double threshold) => value < threshold;
 }
 
 public sealed class LessThanOrEqualOperator : ThresholdOperator
 {
-    public override string Name => OperatorNames.LessThanOrEqual;
+    public override string Name => GetName();
 
-    protected override string Symbol => "<=";
+    private string GetName()
+    {
+        return OperatorNames.LessThanOrEqual;
+    }
+
+    protected override string Symbol => GetSymbol();
+
+    private string GetSymbol()
+    {
+        return "<=";
+    }
 
     protected override bool Compare(double value, double threshold) => value <= threshold;
 }

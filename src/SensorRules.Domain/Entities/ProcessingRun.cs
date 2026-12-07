@@ -13,5 +13,10 @@ public sealed record ProcessingRun(
     int NewReadings,
     int AlertsRaised) : IEntity<Guid>
 {
-    public Guid Id => RunId;
+    public Guid Id => GetId();
+
+    private Guid GetId()
+    {
+        return RunId;
+    }
 }

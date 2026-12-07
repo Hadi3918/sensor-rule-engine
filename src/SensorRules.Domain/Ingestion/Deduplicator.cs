@@ -19,7 +19,12 @@ public enum DuplicateKind
 /// <param name="Original">The earlier occurrence that is kept, when <paramref name="Kind"/> is not <see cref="DuplicateKind.None"/>.</param>
 public sealed record DuplicateCheck(DuplicateKind Kind, SensorReading? Original)
 {
-    public bool IsDuplicate => Kind != DuplicateKind.None;
+    public bool IsDuplicate => DetermineIsDuplicate();
+
+    private bool DetermineIsDuplicate()
+    {
+        return Kind != DuplicateKind.None;
+    }
 }
 
 /// <summary>
@@ -36,7 +41,12 @@ public sealed class Deduplicator
 {
     private readonly Dictionary<ReadingKey, SensorReading> _seen = [];
 
-    public int UniqueCount => _seen.Count;
+    public int UniqueCount => GetUniqueCount();
+
+    private int GetUniqueCount()
+    {
+        return _seen.Count;
+    }
 
     /// <summary>Registers <paramref name="reading"/> if its key is new; otherwise reports the kept original.</summary>
     public DuplicateCheck Register(SensorReading reading)

@@ -26,7 +26,12 @@ public sealed class JsonFileRuleSource(string path) : IRuleSource
         CommentHandling = JsonCommentHandling.Skip,
     };
 
-    public string Description => path;
+    public string Description => GetDescription();
+
+    private string GetDescription()
+    {
+        return path;
+    }
 
     public async Task<IReadOnlyList<RuleDefinition>> LoadAsync(CancellationToken cancellationToken = default)
     {

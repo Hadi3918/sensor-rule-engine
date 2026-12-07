@@ -9,13 +9,33 @@ namespace SensorRules.Infrastructure.Persistence;
 /// </summary>
 public sealed class SensorRulesDbContext(DbContextOptions<SensorRulesDbContext> options) : DbContext(options)
 {
-    internal DbSet<ReadingRow> Readings => Set<ReadingRow>();
+    internal DbSet<ReadingRow> Readings => GetReadings();
 
-    internal DbSet<RuleEvaluationRow> RuleEvaluations => Set<RuleEvaluationRow>();
+    private DbSet<ReadingRow> GetReadings()
+    {
+        return Set<ReadingRow>();
+    }
 
-    internal DbSet<AlertRow> Alerts => Set<AlertRow>();
+    internal DbSet<RuleEvaluationRow> RuleEvaluations => GetRuleEvaluations();
 
-    internal DbSet<ProcessingRunRow> ProcessingRuns => Set<ProcessingRunRow>();
+    private DbSet<RuleEvaluationRow> GetRuleEvaluations()
+    {
+        return Set<RuleEvaluationRow>();
+    }
+
+    internal DbSet<AlertRow> Alerts => GetAlerts();
+
+    private DbSet<AlertRow> GetAlerts()
+    {
+        return Set<AlertRow>();
+    }
+
+    internal DbSet<ProcessingRunRow> ProcessingRuns => GetProcessingRuns();
+
+    private DbSet<ProcessingRunRow> GetProcessingRuns()
+    {
+        return Set<ProcessingRunRow>();
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

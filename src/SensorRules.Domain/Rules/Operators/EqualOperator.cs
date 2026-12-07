@@ -12,7 +12,12 @@ public sealed class EqualOperator : IReadingOperator
     /// <summary>Applied when a rule does not specify <c>tolerance</c>.</summary>
     public const double DefaultTolerance = 1e-9;
 
-    public string Name => OperatorNames.Equal;
+    public string Name => GetName();
+
+    private string GetName()
+    {
+        return OperatorNames.Equal;
+    }
 
     public IReadOnlyList<string> ValidateDefinition(RuleParameters parameters)
     {

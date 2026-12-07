@@ -36,7 +36,12 @@ public sealed class OperatorRegistry
         }
     }
 
-    public IReadOnlyCollection<string> Names => _byName.Keys;
+    public IReadOnlyCollection<string> Names => GetNames();
+
+    private IReadOnlyCollection<string> GetNames()
+    {
+        return _byName.Keys;
+    }
 
     public bool TryGet(string name, [NotNullWhen(true)] out IRuleOperator? op) => _byName.TryGetValue(name, out op);
 }

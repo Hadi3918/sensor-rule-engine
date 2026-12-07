@@ -21,7 +21,12 @@ namespace SensorRules.Domain.Rules.Operators;
 /// </remarks>
 public sealed class SustainedAboveOperator : ISeriesOperator
 {
-    public string Name => OperatorNames.SustainedAbove;
+    public string Name => GetName();
+
+    private string GetName()
+    {
+        return OperatorNames.SustainedAbove;
+    }
 
     public IReadOnlyList<string> ValidateDefinition(RuleParameters parameters)
     {

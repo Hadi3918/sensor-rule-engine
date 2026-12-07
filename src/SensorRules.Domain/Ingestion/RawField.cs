@@ -21,9 +21,19 @@ public enum RawFieldKind
 /// <param name="Text">String content, the number literal as written, or a description for <see cref="RawFieldKind.Other"/>.</param>
 public readonly record struct RawField(RawFieldKind Kind, string? Text)
 {
-    public static RawField Missing => new(RawFieldKind.Missing, null);
+    public static RawField Missing => GetMissing();
 
-    public static RawField Null => new(RawFieldKind.Null, null);
+    private static RawField GetMissing()
+    {
+        return new(RawFieldKind.Missing, null);
+    }
+
+    public static RawField Null => GetNull();
+
+    private static RawField GetNull()
+    {
+        return new(RawFieldKind.Null, null);
+    }
 
     public static RawField OfString(string value) => new(RawFieldKind.String, value);
 
@@ -33,7 +43,12 @@ public readonly record struct RawField(RawFieldKind Kind, string? Text)
     /// <param name="description">What the field actually was, e.g. <c>boolean</c> or <c>array</c>.</param>
     public static RawField OfOther(string description) => new(RawFieldKind.Other, description);
 
-    public bool IsAbsent => Kind is RawFieldKind.Missing or RawFieldKind.Null;
+    public bool IsAbsent => DetermineIsAbsent();
+
+    private bool DetermineIsAbsent()
+    {
+        return Kind is RawFieldKind.Missing or RawFieldKind.Null;
+    }
 
     public override string ToString() => Kind switch
     {

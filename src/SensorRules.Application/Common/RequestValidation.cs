@@ -10,7 +10,12 @@ internal sealed class RequestValidation
 {
     private readonly Dictionary<string, List<string>> _errors = new(StringComparer.Ordinal);
 
-    public bool IsValid => _errors.Count == 0;
+    public bool IsValid => DetermineIsValid();
+
+    private bool DetermineIsValid()
+    {
+        return _errors.Count == 0;
+    }
 
     public void Add(string parameter, string message)
     {

@@ -16,9 +16,24 @@ public sealed record SeriesResult(
     IReadOnlyList<RuleEvaluation> Evaluations,
     IReadOnlyList<SustainedEpisode> Episodes)
 {
-    public int AcceptableCount => Readings.Count(r => r.Status == ReadingStatus.Acceptable);
+    public int AcceptableCount => GetAcceptableCount();
 
-    public int UnacceptableCount => Readings.Count - AcceptableCount;
+    private int GetAcceptableCount()
+    {
+        return Readings.Count(r => r.Status == ReadingStatus.Acceptable);
+    }
 
-    public int ViolationCount => Evaluations.Count(e => e.Violated);
+    public int UnacceptableCount => CalculateUnacceptableCount();
+
+    private int CalculateUnacceptableCount()
+    {
+        return Readings.Count - AcceptableCount;
+    }
+
+    public int ViolationCount => GetViolationCount();
+
+    private int GetViolationCount()
+    {
+        return Evaluations.Count(e => e.Violated);
+    }
 }

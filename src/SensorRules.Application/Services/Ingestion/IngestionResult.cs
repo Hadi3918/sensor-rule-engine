@@ -20,13 +20,28 @@ public sealed record IngestionStatistics(
     int AcceptedReadings)
 {
     /// <summary>Lines that were not a structured record at all.</summary>
-    public int MalformedRecords => RejectionsByReason.GetValueOrDefault(RejectionReason.MalformedRecord);
+    public int MalformedRecords => GetMalformedRecords();
+
+    private int GetMalformedRecords()
+    {
+        return RejectionsByReason.GetValueOrDefault(RejectionReason.MalformedRecord);
+    }
 
     /// <summary>Parsed records that failed semantic validation.</summary>
-    public int InvalidRecords => TotalRejected - MalformedRecords;
+    public int InvalidRecords => CalculateInvalidRecords();
+
+    private int CalculateInvalidRecords()
+    {
+        return TotalRejected - MalformedRecords;
+    }
 
     /// <summary>Malformed plus semantically invalid records ("invalid records rejected" in the report).</summary>
-    public int TotalRejected => RejectionsByReason.Values.Sum();
+    public int TotalRejected => GetTotalRejected();
+
+    private int GetTotalRejected()
+    {
+        return RejectionsByReason.Values.Sum();
+    }
 }
 
 /// <param name="Readings">Valid, de-duplicated readings in input order.</param>

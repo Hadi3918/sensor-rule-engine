@@ -28,5 +28,10 @@ public sealed record Alert(
     int EpisodeCount,
     DateTimeOffset RaisedAtTs) : IEntity<AlertId>
 {
-    public int SuppressedEpisodes => EpisodeCount - 1;
+    public int SuppressedEpisodes => CalculateSuppressedEpisodes();
+
+    private int CalculateSuppressedEpisodes()
+    {
+        return EpisodeCount - 1;
+    }
 }

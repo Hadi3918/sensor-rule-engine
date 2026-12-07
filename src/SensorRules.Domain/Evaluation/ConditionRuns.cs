@@ -9,7 +9,12 @@ namespace SensorRules.Domain.Evaluation;
 /// <param name="Closing">Index of the reading that ended the run, or <c>null</c> when the series ended first.</param>
 public readonly record struct ConditionRun(int First, int Last, int? Closing)
 {
-    public int Length => Last - First + 1;
+    public int Length => CalculateLength();
+
+    private int CalculateLength()
+    {
+        return Last - First + 1;
+    }
 }
 
 /// <summary>

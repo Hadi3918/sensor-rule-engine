@@ -19,7 +19,12 @@ public readonly record struct SeriesKey(string DeviceId, string Metric)
 /// </remarks>
 public readonly record struct ReadingKey(string DeviceId, string Metric, DateTimeOffset Timestamp, long Seq)
 {
-    public SeriesKey Series => new(DeviceId, Metric);
+    public SeriesKey Series => GetSeries();
+
+    private SeriesKey GetSeries()
+    {
+        return new(DeviceId, Metric);
+    }
 
     public override string ToString() =>
         string.Create(CultureInfo.InvariantCulture, $"{DeviceId}/{Metric}@{Timestamp:yyyy-MM-dd'T'HH:mm:ss.FFFFFFF'Z'}#{Seq}");

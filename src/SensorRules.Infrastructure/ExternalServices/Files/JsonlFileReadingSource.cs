@@ -8,7 +8,12 @@ namespace SensorRules.Infrastructure.ExternalServices.Files;
 /// <summary>Streams a JSON Lines file one line at a time; memory use does not grow with file size.</summary>
 public sealed class JsonlFileReadingSource(string path) : IReadingSource
 {
-    public string Description => path;
+    public string Description => GetDescription();
+
+    private string GetDescription()
+    {
+        return path;
+    }
 
     /// <exception cref="ReadingSourceException">The file does not exist or cannot be opened.</exception>
     public async IAsyncEnumerable<SourceRecord> ReadAsync([EnumeratorCancellation] CancellationToken cancellationToken = default)
