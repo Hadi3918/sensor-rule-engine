@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R-OVERHEAT-PUMP01",
+    "name": "Overheating Sustained",
+    "enabled": true,
+    "metric": "temperature",
+    "deviceId": "PUMP-01",
+    "operator": "SustainedAbove",
+    "threshold": 80,
+    "durationSeconds": 30
+  },
+  {
+    "id": "R-VIB-FAN03-SUST",
+    "name": "Fan vibration sustained",
+    "enabled": true,
+    "metric": "vibration",
+    "deviceId": "FAN-03",
+    "operator": "SustainedAbove",
+    "threshold": 4.5,
+    "durationSeconds": 30
+  },
+  {
+    "id": "R-PRESS-PUMP02-SUST",
+    "name": "Pump-02 overpressure sustained",
+    "enabled": true,
+    "metric": "pressure",
+    "deviceId": "PUMP-02",
+    "operator": "SustainedAbove",
+    "threshold": 9.5,
+    "durationSeconds": 60
+  },
+  {
+    "id": "R-TEMP-HIGH",
+    "name": "Temperature high (all devices)",
+    "enabled": true,
+    "metric": "temperature",
+    "operator": "GreaterThan",
+    "threshold": 74
+  },
+  {
+    "id": "R-PRESS-LOW",
+    "name": "Pressure low",
+    "enabled": true,
+    "metric": "pressure",
+    "operator": "LessThan",
+    "threshold": 3.0
+  },
+  {
+    "id": "R-VIB-CRIT",
+    "name": "Vibration critical",
+    "enabled": true,
+    "metric": "vibration",
+    "operator": "GreaterThanOrEqual",
+    "threshold": 6.0
+  },
+  {
+    "id": "R-TEMP-COLD",
+    "name": "Temperature too cold",
+    "enabled": true,
+    "metric": "temperature",
+    "operator": "LessThanOrEqual",
+    "threshold": 66.8
+  },
+  {
+    "id": "R-PRESS-DEADBAND",
+    "name": "Pressure in unstable band",
+    "enabled": true,
+    "metric": "pressure",
+    "deviceId": "PUMP-01",
+    "operator": "Between",
+    "min": 9.2,
+    "max": 9.4
+  },
+  {
+    "id": "R-VIB-ZERO",
+    "name": "Vibration stuck at zero",
+    "enabled": true,
+    "metric": "vibration",
+    "operator": "Equal",
+    "threshold": 0.0,
+    "tolerance": 1e-9
+  },
+  {
+    "id": "R-COMP-PRESS-DISABLED",
+    "name": "Compressor pressure (disabled)",
+    "enabled": false,
+    "metric": "pressure",
+    "deviceId": "COMP-01",
+    "operator": "GreaterThan",
+    "threshold": 5.0
+  }
+]
