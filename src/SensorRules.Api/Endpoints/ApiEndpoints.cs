@@ -14,7 +14,7 @@ internal static class ApiEndpoints
 {
     public static IEndpointRouteBuilder MapSensorRulesApi(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api/v1");
+        var api = app.MapGroup("/api/v1").WithTags("Sensor Rules");
 
         api.MapGet("/aggregates", GetAggregatesAsync)
             .WithName("GetAggregates")

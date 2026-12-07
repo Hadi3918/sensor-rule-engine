@@ -1,4 +1,5 @@
-﻿using SensorRules.Api.Cli;
+﻿using Microsoft.OpenApi.Models;
+using SensorRules.Api.Cli;
 using SensorRules.Api.Endpoints;
 using SensorRules.Api.Hosting;
 using SensorRules.Infrastructure;
@@ -27,6 +28,16 @@ builder.Logging.AddSimpleConsole(console =>
 
 builder.Services.AddSensorRules(builder.Configuration);
 builder.Services.AddProblemDetails();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Sensor Rules API",
+        Version = "v1",
+        Description = "Sensor ingestion, stateful rule engine, alerting and bucketed aggregation API.",
+    });
+});
 
 var app = builder.Build();
 await app.Services.EnsureDatabaseCreatedAsync();
@@ -64,6 +75,11 @@ if (app.Configuration.GetValue<bool>($"{SensorRulesHostOptions.Section}:{nameof(
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Sensor Rules API v1");
+});
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).ExcludeFromDescription();
 app.MapSensorRulesApi();
