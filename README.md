@@ -27,7 +27,8 @@ Planning documents (in Persian): [docs/PRD.md](docs/PRD.md) · [docs/IMPLEMENTAT
 
 ## 1. Quick start
 
-Requires the .NET SDK 8.0.300 or a later 8.0.x feature band (pinned in `global.json`). Run every command from the
+Requires the .NET SDK 8.0.300 or later (including .NET 9 SDK via `latestMajor` roll-forward in `global.json`, with the
+.NET 8.0 runtime installed to execute the `net8.0` target). Run every command from the
 repository root; relative paths in configuration are resolved from the working directory.
 
 ```bash
@@ -37,7 +38,7 @@ dotnet run --project src/SensorRules.Api -- process
 # Run it again: nothing new is stored and nothing is re-evaluated
 dotnet run --project src/SensorRules.Api -- process
 
-# Serve the HTTP API (http://localhost:5225 with the launch profile)
+# Serve the HTTP API (http://localhost:5225 with the launch profile; Swagger UI at /swagger)
 dotnet run --project src/SensorRules.Api
 
 # All tests (314)
@@ -112,7 +113,7 @@ has no package references at all.
 
 | Choice | Why |
 |---|---|
-| **.NET 8 (LTS), C#** | Long-term support, high performance for batch processing, and first-class tooling for both the CLI and the HTTP API from one host. The SDK is pinned in `global.json`. Warnings are errors, and nullable reference types and analyzers are on. |
+| **.NET 8 (LTS) / .NET 9 SDK, C#** | Targets `net8.0` (LTS) with `latestMajor` SDK roll-forward in `global.json` (compatible with .NET 8 and .NET 9 SDKs). High performance for batch processing, and first-class tooling for both the CLI and the HTTP API from one host. Warnings are errors, and nullable reference types and analyzers are on. |
 | **ASP.NET Core Minimal API** | Three read-only GET endpoints don't need controllers. Validation errors use the standard RFC 9110 ProblemDetails format. |
 | **One executable for API and CLI** | `SensorRules.Api process` runs the ingestion once and exits; without a command it serves HTTP. Both use the same composition root and configuration, so the two can never be wired differently. |
 | **Mediator (source-generated, MIT)** | Implements the CQRS messaging. Handler registration and dispatch are generated at compile time, so there is no runtime reflection, and a message without a handler is a build diagnostic. MediatR was rejected because its recent versions require a commercial licence. |
