@@ -1,0 +1,6 @@
+* text=auto
+
+# Seed data is kept byte-identical to what was supplied with the task (LF, no normalization),
+# so the input file hash recorded per processing run stays stable across platforms.
+data/*.jsonl -text
+data/*.json  -text
