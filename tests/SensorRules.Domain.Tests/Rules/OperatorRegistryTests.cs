@@ -23,7 +23,7 @@ public sealed class OperatorRegistryTests
     }
 
     [Fact]
-    public void Contains_every_built_in_stateless_operator()
+    public void Contains_every_built_in_operator()
     {
         _registry.Names.Should().BeEquivalentTo(
             OperatorNames.GreaterThan,
@@ -31,7 +31,8 @@ public sealed class OperatorRegistryTests
             OperatorNames.LessThan,
             OperatorNames.LessThanOrEqual,
             OperatorNames.Equal,
-            OperatorNames.Between);
+            OperatorNames.Between,
+            OperatorNames.SustainedAbove);
     }
 
     [Fact]

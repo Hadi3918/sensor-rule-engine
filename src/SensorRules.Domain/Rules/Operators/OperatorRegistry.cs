@@ -10,6 +10,7 @@ public static class OperatorNames
     public const string LessThanOrEqual = nameof(LessThanOrEqual);
     public const string Equal = nameof(Equal);
     public const string Between = nameof(Between);
+    public const string SustainedAbove = nameof(SustainedAbove);
 }
 
 /// <summary>
@@ -49,5 +50,6 @@ public static class BuiltInOperators
         new LessThanOrEqualOperator(),
         new EqualOperator(),
         new BetweenOperator(),
+        new SustainedAboveOperator(),
     ];
 }
