@@ -1,3 +1,6 @@
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
+
 namespace SensorRules.Domain.Rules.Operators;
 
 /// <summary>Base for single-threshold comparisons; a subclass only supplies the comparison.</summary>

@@ -1,5 +1,7 @@
-using SensorRules.Api.Endpoints;
 using SensorRules.Api.Tests.Support;
+using SensorRules.Application.Queries.GetAggregates;
+using SensorRules.Application.Queries.GetAlerts;
+using SensorRules.Application.Queries.GetReadings;
 
 namespace SensorRules.Api.Tests;
 
@@ -28,7 +30,7 @@ public sealed class AggregationSemanticsTests : IAsyncLifetime
         await File.WriteAllTextAsync(rules, """[{ "id": "R-HIGH", "name": "High", "metric": "temperature", "operator": "GreaterThan", "threshold": 74 }]""");
 
         _factory = new ApiFactory(readings, rules);
-        (await _factory.ProcessAsync()).ExitCode.Should().Be(0);
+        (await _factory.ProcessAsync()).Succeeded.Should().BeTrue();
     }
 
     public async Task DisposeAsync()

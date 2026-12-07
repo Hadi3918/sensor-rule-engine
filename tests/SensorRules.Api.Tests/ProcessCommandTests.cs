@@ -13,11 +13,11 @@ public sealed class ProcessCommandTests
         var first = await factory.ProcessAsync();
         var second = await factory.ProcessAsync();
 
-        first.ExitCode.Should().Be(ProcessCommand.Succeeded);
+        first.Succeeded.Should().BeTrue();
         first.Report!["Stored readings"].Should().Be("2100 new");
         first.Report["Alerts generated"].Should().Be("4");
 
-        second.ExitCode.Should().Be(ProcessCommand.Succeeded);
+        second.Succeeded.Should().BeTrue();
         second.Report!["Stored readings"].Should().Be("0 new");
         second.Report.Render().Should().Contain("idempotent re-run");
     }
@@ -29,7 +29,7 @@ public sealed class ProcessCommandTests
 
         var result = await factory.ProcessAsync();
 
-        result.ExitCode.Should().Be(ProcessCommand.Failed);
+        result.Succeeded.Should().BeFalse();
         result.Report.Should().BeNull();
         result.Error.Should().Contain("Input file not found");
     }
@@ -41,7 +41,7 @@ public sealed class ProcessCommandTests
 
         var result = await factory.ProcessAsync();
 
-        result.ExitCode.Should().Be(ProcessCommand.Failed);
+        result.Succeeded.Should().BeFalse();
         result.Error.Should().Contain("missing-rules.json");
     }
 }

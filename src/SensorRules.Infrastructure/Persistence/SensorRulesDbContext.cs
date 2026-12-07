@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using SensorRules.Infrastructure.Persistence.Models;
 
 namespace SensorRules.Infrastructure.Persistence;
 

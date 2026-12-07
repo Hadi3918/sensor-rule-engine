@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using SensorRules.Domain.Readings;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Ingestion;
 

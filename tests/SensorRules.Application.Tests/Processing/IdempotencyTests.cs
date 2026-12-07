@@ -1,7 +1,10 @@
-using SensorRules.Application.Ports;
-using SensorRules.Application.Processing;
-using SensorRules.Infrastructure.Ingestion;
-using SensorRules.Infrastructure.Rules;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Application.Commands.ProcessReadings;
+using SensorRules.Application.Services.Processing;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.Repositories;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests.Processing;
 

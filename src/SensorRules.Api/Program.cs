@@ -46,10 +46,10 @@ if (commandLine.Mode == HostMode.Process)
         await Console.Error.WriteLineAsync("Processing failed: " + result.Error);
     }
 
-    return result.ExitCode;
+    return ProcessCommand.ExitCode(result);
 }
 
-if (app.Configuration.GetValue<bool>($"{SensorRulesOptions.Section}:{nameof(SensorRulesOptions.RunOnStartup)}"))
+if (app.Configuration.GetValue<bool>($"{SensorRulesHostOptions.Section}:{nameof(SensorRulesHostOptions.RunOnStartup)}"))
 {
     var startup = await ProcessCommand.RunAsync(app.Services);
     if (startup.Report is not null)

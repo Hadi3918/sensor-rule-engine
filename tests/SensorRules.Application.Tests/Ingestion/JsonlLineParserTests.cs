@@ -1,5 +1,7 @@
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Ingestion;
-using SensorRules.Infrastructure.Ingestion;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests.Ingestion;
 

@@ -1,5 +1,8 @@
-using SensorRules.Application.Ports;
-using SensorRules.Infrastructure.Rules;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.Repositories;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests.Rules;
 
@@ -23,8 +26,14 @@ public sealed class JsonFileRuleSourceTests : IDisposable
         definitions.Should().HaveCount(2);
         definitions[0].Should().BeEquivalentTo(new
         {
-            Id = "R-1", Name = "Hot", Enabled = true, Metric = "temperature", DeviceId = "PUMP-01",
-            Operator = "SustainedAbove", Threshold = 80.0, DurationSeconds = 30.0,
+            Id = "R-1",
+            Name = "Hot",
+            Enabled = true,
+            Metric = "temperature",
+            DeviceId = "PUMP-01",
+            Operator = "SustainedAbove",
+            Threshold = 80.0,
+            DurationSeconds = 30.0,
         });
         definitions[1].Enabled.Should().BeNull();
         (definitions[1].Min, definitions[1].Max).Should().Be((1.5, 2.0));

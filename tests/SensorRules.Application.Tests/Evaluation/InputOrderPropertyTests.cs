@@ -1,10 +1,12 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using SensorRules.Application.Ingestion;
+using SensorRules.Application.Services.Ingestion;
 using SensorRules.Application.Tests.Ingestion;
 using SensorRules.Domain.Alerting;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Evaluation;
 using SensorRules.Domain.Ingestion;
 using SensorRules.Domain.Rules;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Application.Tests.Evaluation;
 
@@ -75,7 +77,7 @@ public sealed class InputOrderPropertyTests
     }
 
     private static Task<IngestionResult> IngestAsync(string[] lines) =>
-        new IngestionPipeline(new ReadingValidator(SuppliedData.Limits), NullLogger<IngestionPipeline>.Instance)
+        new IngestionService(new ReadingValidator(SuppliedData.Limits), NullLogger<IngestionService>.Instance)
             .RunAsync(new InMemoryReadingSource(lines));
 
     /// <summary>Everything the pipeline derives, without line numbers (which a shuffle changes by definition).</summary>

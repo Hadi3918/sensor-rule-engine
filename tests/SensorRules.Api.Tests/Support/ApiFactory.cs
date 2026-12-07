@@ -1,10 +1,11 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
 using SensorRules.Api.Cli;
+using SensorRules.Application.Commands.ProcessReadings;
 
 namespace SensorRules.Api.Tests.Support;
 
@@ -32,7 +33,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public static JsonSerializerOptions Json { get; } = new(JsonSerializerDefaults.Web);
 
     /// <summary>Runs the <c>process</c> command against this host's configuration and database.</summary>
-    internal Task<ProcessResult> ProcessAsync() => ProcessCommand.RunAsync(Services);
+    internal Task<ProcessReadingsResult> ProcessAsync() => ProcessCommand.RunAsync(Services);
 
     public async Task<T> GetAsync<T>(string url)
     {
@@ -64,7 +65,7 @@ public sealed class SuppliedDataApi : IAsyncLifetime
     public async Task InitializeAsync()
     {
         var result = await Factory.ProcessAsync();
-        if (result.ExitCode != ProcessCommand.Succeeded)
+        if (!result.Succeeded)
         {
             throw new InvalidOperationException("Processing the supplied data failed: " + result.Error);
         }

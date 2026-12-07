@@ -1,15 +1,20 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
-using SensorRules.Application.Ingestion;
-using SensorRules.Application.Ports;
-using SensorRules.Application.Processing;
-using SensorRules.Application.Rules;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Application.Commands.ProcessReadings;
+using SensorRules.Application.Services.Ingestion;
+using SensorRules.Application.Services.Processing;
+using SensorRules.Application.Services.Rules;
 using SensorRules.Domain.Alerting;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Evaluation;
 using SensorRules.Domain.Ingestion;
+using SensorRules.Domain.Repositories;
 using SensorRules.Domain.Rules.Operators;
+using SensorRules.Domain.ValueObjects;
 using SensorRules.Infrastructure.Persistence;
+using SensorRules.Infrastructure.Persistence.Repositories;
 
 namespace SensorRules.Application.Tests.Processing;
 
@@ -40,28 +45,28 @@ internal sealed class TestDatabase : IAsyncDisposable
         IReadingSource source,
         IRuleSource rules,
         TimeSpan? cooldown = null,
-        Func<IAlertStore, IAlertStore>? decorateAlertStore = null,
+        Func<IAlertRepository, IAlertRepository>? decorateAlertStore = null,
         MetricLimits? limits = null)
     {
         await using var context = CreateContext();
-        IAlertStore alertStore = new EfAlertStore(context);
+        IAlertRepository alertStore = new AlertRepository(context);
         if (decorateAlertStore is not null)
         {
             alertStore = decorateAlertStore(alertStore);
         }
 
-        var handler = new ProcessReadingsHandler(
-            new RuleSetLoader(new OperatorRegistry(BuiltInOperators.Create()), NullLogger<RuleSetLoader>.Instance),
-            new IngestionPipeline(new ReadingValidator(limits ?? SuppliedData.Limits), NullLogger<IngestionPipeline>.Instance),
+        var handler = new ReadingProcessingService(
+            new RuleSetService(new OperatorRegistry(BuiltInOperators.Create()), NullLogger<RuleSetService>.Instance),
+            new IngestionService(new ReadingValidator(limits ?? SuppliedData.Limits), NullLogger<IngestionService>.Instance),
             new RuleEngine(),
             new AlertCooldownPolicy(cooldown ?? AlertCooldownPolicy.DefaultCooldown),
-            new EfReadingStore(context),
-            new EfEvaluationStore(context),
+            new ReadingRepository(context),
+            new RuleEvaluationRepository(context),
             alertStore,
-            new EfProcessingRunStore(context),
-            new EfUnitOfWork(context),
+            new ProcessingRunRepository(context),
+            new UnitOfWork(context),
             TimeProvider.System,
-            NullLogger<ProcessReadingsHandler>.Instance);
+            NullLogger<ReadingProcessingService>.Instance);
 
         return await handler.ProcessAsync(source, rules);
     }
@@ -71,9 +76,9 @@ internal sealed class TestDatabase : IAsyncDisposable
     {
         await using var context = CreateContext();
         return new StoredState(
-            await new EfReadingStore(context).GetTotalsAsync(),
-            await new EfEvaluationStore(context).CountAsync(),
-            await new EfAlertStore(context).GetAllAsync(),
+            await new ReadingRepository(context).GetTotalsAsync(),
+            await new RuleEvaluationRepository(context).CountAsync(),
+            await new AlertRepository(context).GetAllAsync(),
             await context.Database.SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM ProcessingRuns").SingleAsync());
     }
 

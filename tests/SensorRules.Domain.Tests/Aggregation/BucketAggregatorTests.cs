@@ -1,4 +1,6 @@
 using SensorRules.Domain.Aggregation;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Tests.Aggregation;
 

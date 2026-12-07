@@ -1,3 +1,6 @@
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
+
 namespace SensorRules.Domain.Ingestion;
 
 /// <summary>An unvalidated reading as delivered by an input source.</summary>

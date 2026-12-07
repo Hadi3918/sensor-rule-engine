@@ -1,4 +1,6 @@
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Ingestion;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Tests.Ingestion;
 

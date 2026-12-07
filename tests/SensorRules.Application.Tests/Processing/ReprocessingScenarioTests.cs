@@ -1,9 +1,11 @@
-using SensorRules.Application.Ports;
-using SensorRules.Application.Rules;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Application.Services.Rules;
 using SensorRules.Application.Tests.Ingestion;
 using SensorRules.Domain.Alerting;
-using SensorRules.Infrastructure.Ingestion;
-using SensorRules.Infrastructure.Rules;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.Repositories;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 using static SensorRules.Application.Tests.Ingestion.InMemoryReadingSource;
 
 namespace SensorRules.Application.Tests.Processing;
@@ -162,15 +164,18 @@ public sealed class ReprocessingScenarioTests : IAsyncLifetime
         return rules.ToJsonString();
     }
 
-    private sealed class FailingAlertStore(IAlertStore inner) : IAlertStore
+    private sealed class FailingAlertStore(IAlertRepository inner) : IAlertRepository
     {
         public Task<AlertChanges> ReplaceForSeriesAsync(
-            Domain.Readings.SeriesKey series, IReadOnlyCollection<Alert> alerts, CancellationToken cancellationToken = default) =>
+            Domain.ValueObjects.SeriesKey series, IReadOnlyCollection<Alert> alerts, CancellationToken cancellationToken = default) =>
             series.DeviceId == "PUMP-02"
                 ? throw new InvalidOperationException("simulated storage failure")
                 : inner.ReplaceForSeriesAsync(series, alerts, cancellationToken);
 
         public Task<IReadOnlyList<Alert>> GetAllAsync(CancellationToken cancellationToken = default) => inner.GetAllAsync(cancellationToken);
+
+        public Task<IReadOnlyList<Alert>> FindAsync(AlertFilter filter, CancellationToken cancellationToken = default) =>
+            inner.FindAsync(filter, cancellationToken);
 
         public Task<int> CountAsync(CancellationToken cancellationToken = default) => inner.CountAsync(cancellationToken);
     }

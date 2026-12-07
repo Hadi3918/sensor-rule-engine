@@ -1,5 +1,6 @@
-using SensorRules.Domain.Readings;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Rules.Operators;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Rules;
 

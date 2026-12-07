@@ -1,3 +1,6 @@
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
+
 namespace SensorRules.Domain.Ingestion;
 
 /// <summary>Why an input record was rejected before rule evaluation. Rejections are never rule violations.</summary>

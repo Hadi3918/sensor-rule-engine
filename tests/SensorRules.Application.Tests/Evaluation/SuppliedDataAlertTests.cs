@@ -1,6 +1,8 @@
 using System.Globalization;
 using SensorRules.Domain.Alerting;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Evaluation;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Application.Tests.Evaluation;
 

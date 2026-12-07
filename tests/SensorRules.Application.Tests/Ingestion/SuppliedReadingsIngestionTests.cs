@@ -1,7 +1,9 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using SensorRules.Application.Ingestion;
+using SensorRules.Application.Services.Ingestion;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Ingestion;
-using SensorRules.Infrastructure.Ingestion;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests.Ingestion;
 
@@ -16,7 +18,7 @@ public sealed class SuppliedReadingsIngestionTests
     [Fact]
     public async Task Counts_match_the_profiled_input()
     {
-        var pipeline = new IngestionPipeline(new ReadingValidator(Limits), NullLogger<IngestionPipeline>.Instance);
+        var pipeline = new IngestionService(new ReadingValidator(Limits), NullLogger<IngestionService>.Instance);
 
         var result = await pipeline.RunAsync(new JsonlFileReadingSource(TestData.ReadingsPath));
         var stats = result.Statistics;
@@ -45,7 +47,7 @@ public sealed class SuppliedReadingsIngestionTests
     [Fact]
     public async Task Line_accounting_invariants_hold()
     {
-        var pipeline = new IngestionPipeline(new ReadingValidator(Limits), NullLogger<IngestionPipeline>.Instance);
+        var pipeline = new IngestionService(new ReadingValidator(Limits), NullLogger<IngestionService>.Instance);
 
         var stats = (await pipeline.RunAsync(new JsonlFileReadingSource(TestData.ReadingsPath))).Statistics;
 

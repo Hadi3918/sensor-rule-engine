@@ -1,7 +1,8 @@
 using SensorRules.Domain.Alerting;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Evaluation;
-using SensorRules.Domain.Readings;
 using SensorRules.Domain.Rules;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Tests.Alerting;
 

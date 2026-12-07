@@ -1,6 +1,7 @@
 using System.Globalization;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Evaluation;
-using SensorRules.Domain.Readings;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Rules.Operators;
 

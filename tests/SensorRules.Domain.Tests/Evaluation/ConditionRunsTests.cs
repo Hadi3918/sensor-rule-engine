@@ -1,5 +1,6 @@
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Evaluation;
-using SensorRules.Domain.Readings;
+using SensorRules.Domain.ValueObjects;
 using static SensorRules.Domain.Tests.Evaluation.SeriesBuilder;
 
 namespace SensorRules.Domain.Tests.Evaluation;

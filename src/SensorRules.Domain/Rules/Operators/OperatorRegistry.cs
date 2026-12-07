@@ -1,4 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Rules.Operators;
 

@@ -1,7 +1,10 @@
 using System.Runtime.CompilerServices;
-using SensorRules.Application.Ports;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Ingestion;
-using SensorRules.Infrastructure.Ingestion;
+using SensorRules.Domain.Repositories;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests.Ingestion;
 

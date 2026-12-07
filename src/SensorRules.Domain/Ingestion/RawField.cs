@@ -1,3 +1,6 @@
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
+
 namespace SensorRules.Domain.Ingestion;
 
 public enum RawFieldKind

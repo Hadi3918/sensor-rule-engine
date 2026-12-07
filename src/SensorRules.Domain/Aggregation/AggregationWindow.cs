@@ -1,3 +1,6 @@
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
+
 namespace SensorRules.Domain.Aggregation;
 
 /// <summary>A problem with requested window parameters, naming the parameter at fault.</summary>

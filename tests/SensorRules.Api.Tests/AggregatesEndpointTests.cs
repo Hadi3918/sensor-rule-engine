@@ -2,9 +2,14 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
-using SensorRules.Api.Endpoints;
 using SensorRules.Api.Tests.Support;
-using SensorRules.Application.Ports;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Application.Queries.GetAggregates;
+using SensorRules.Application.Queries.GetAlerts;
+using SensorRules.Application.Queries.GetReadings;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.Repositories;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Api.Tests;
 
@@ -68,10 +73,10 @@ public sealed class AggregatesEndpointTests(SuppliedDataApi api)
     [Fact]
     public async Task Bucket_counts_over_all_series_add_up_to_the_acceptable_readings()
     {
-        IReadOnlyList<Domain.Readings.SeriesKey> series;
+        IReadOnlyList<Domain.ValueObjects.SeriesKey> series;
         await using (var scope = api.Factory.Services.CreateAsyncScope())
         {
-            series = await scope.ServiceProvider.GetRequiredService<IReadingStore>().GetSeriesKeysAsync();
+            series = await scope.ServiceProvider.GetRequiredService<IReadingRepository>().GetSeriesKeysAsync();
         }
 
         var total = 0;

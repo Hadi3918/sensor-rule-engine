@@ -1,7 +1,7 @@
-﻿using SensorRules.Application.Processing;
+using SensorRules.Application.Commands.ProcessReadings;
+using SensorRules.Application.Services.Processing;
 using SensorRules.Application.Tests.Ingestion;
-using SensorRules.Infrastructure.Ingestion;
-using SensorRules.Infrastructure.Rules;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests.Processing;
 

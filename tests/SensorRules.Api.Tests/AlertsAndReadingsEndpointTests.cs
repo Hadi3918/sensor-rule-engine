@@ -1,6 +1,8 @@
 using System.Net;
-using SensorRules.Api.Endpoints;
 using SensorRules.Api.Tests.Support;
+using SensorRules.Application.Queries.GetAggregates;
+using SensorRules.Application.Queries.GetAlerts;
+using SensorRules.Application.Queries.GetReadings;
 
 namespace SensorRules.Api.Tests;
 

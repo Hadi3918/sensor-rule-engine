@@ -1,25 +1,33 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using SensorRules.Application.Ports;
+using Microsoft.Extensions.Options;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Domain.Repositories;
+using SensorRules.Infrastructure.ExternalServices.Files;
 using SensorRules.Infrastructure.Persistence;
+using SensorRules.Infrastructure.Persistence.Repositories;
 
 namespace SensorRules.Infrastructure;
 
 public static class DependencyInjection
 {
-    /// <summary>Registers the SQLite stores, queries and unit of work, all scoped to one DbContext.</summary>
-    public static IServiceCollection AddSqlitePersistence(this IServiceCollection services, Func<IServiceProvider, string> connectionString)
+    /// <summary>
+    /// Registers the implementations of the domain repositories (SQLite through EF Core, all scoped to one
+    /// DbContext) and of the external services the application talks to (input and rule files).
+    /// </summary>
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
-        ArgumentNullException.ThrowIfNull(connectionString);
+        services.AddOptions<StorageOptions>();
+        services.AddDbContext<SensorRulesDbContext>((provider, options) =>
+            options.UseSqlite(provider.GetRequiredService<IOptions<StorageOptions>>().Value.ToConnectionString()));
 
-        services.AddDbContext<SensorRulesDbContext>((provider, options) => options.UseSqlite(connectionString(provider)));
-        services.AddScoped<IReadingStore, EfReadingStore>();
-        services.AddScoped<IEvaluationStore, EfEvaluationStore>();
-        services.AddScoped<IAlertStore, EfAlertStore>();
-        services.AddScoped<IProcessingRunStore, EfProcessingRunStore>();
-        services.AddScoped<IUnitOfWork, EfUnitOfWork>();
-        services.AddScoped<IReadingQueries, EfReadingQueries>();
-        services.AddScoped<IAlertQueries, EfAlertQueries>();
+        services.AddScoped<IReadingRepository, ReadingRepository>();
+        services.AddScoped<IRuleEvaluationRepository, RuleEvaluationRepository>();
+        services.AddScoped<IAlertRepository, AlertRepository>();
+        services.AddScoped<IProcessingRunRepository, ProcessingRunRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddSingleton<IDataSourceFactory, FileDataSourceFactory>();
         return services;
     }
 

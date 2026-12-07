@@ -1,12 +1,13 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using SensorRules.Application.Ingestion;
-using SensorRules.Application.Rules;
+using SensorRules.Application.Abstractions.External;
+using SensorRules.Application.Services.Ingestion;
+using SensorRules.Application.Services.Rules;
+using SensorRules.Domain.Entities;
 using SensorRules.Domain.Ingestion;
-using SensorRules.Domain.Readings;
 using SensorRules.Domain.Rules;
 using SensorRules.Domain.Rules.Operators;
-using SensorRules.Infrastructure.Ingestion;
-using SensorRules.Infrastructure.Rules;
+using SensorRules.Domain.ValueObjects;
+using SensorRules.Infrastructure.ExternalServices.Files;
 
 namespace SensorRules.Application.Tests;
 
@@ -23,10 +24,10 @@ internal static class SuppliedData
 
     public static async Task<(IReadOnlyList<SensorReading> Readings, RuleSet Rules)> LoadAsync()
     {
-        var ingestion = await new IngestionPipeline(new ReadingValidator(Limits), NullLogger<IngestionPipeline>.Instance)
+        var ingestion = await new IngestionService(new ReadingValidator(Limits), NullLogger<IngestionService>.Instance)
             .RunAsync(new JsonlFileReadingSource(TestData.ReadingsPath));
 
-        var loader = new RuleSetLoader(new OperatorRegistry(BuiltInOperators.Create()), NullLogger<RuleSetLoader>.Instance);
+        var loader = new RuleSetService(new OperatorRegistry(BuiltInOperators.Create()), NullLogger<RuleSetService>.Instance);
         var load = loader.Load(await new JsonFileRuleSource(TestData.RulesPath).LoadAsync());
         if (load.Rejected.Count > 0)
         {

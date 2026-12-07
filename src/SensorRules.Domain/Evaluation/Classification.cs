@@ -1,25 +1,7 @@
-using SensorRules.Domain.Readings;
-using SensorRules.Domain.Rules;
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
 
 namespace SensorRules.Domain.Evaluation;
-
-public enum ReadingStatus
-{
-    /// <summary>Satisfies every applicable enabled rule (or no rule applies).</summary>
-    Acceptable,
-
-    /// <summary>Violates at least one applicable enabled rule.</summary>
-    Unacceptable,
-}
-
-/// <summary>Why a reading violates a rule.</summary>
-public sealed record Violation(RuleId RuleId, string RuleName, string OperatorName, double ActualValue, string Reason);
-
-/// <summary>The outcome of evaluating one rule against one reading.</summary>
-public sealed record RuleEvaluation(ReadingKey Reading, RuleId RuleId, Violation? Violation)
-{
-    public bool Violated => Violation is not null;
-}
 
 public sealed record ClassifiedReading(SensorReading Reading, ReadingStatus Status, IReadOnlyList<Violation> Violations);
 

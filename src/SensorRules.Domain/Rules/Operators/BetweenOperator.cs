@@ -1,3 +1,6 @@
+using SensorRules.Domain.Entities;
+using SensorRules.Domain.ValueObjects;
+
 namespace SensorRules.Domain.Rules.Operators;
 
 /// <summary>Violated when <c>min ≤ value ≤ max</c> (both bounds inclusive).</summary>
