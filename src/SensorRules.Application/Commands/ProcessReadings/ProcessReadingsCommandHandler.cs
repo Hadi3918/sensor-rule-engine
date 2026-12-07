@@ -1,5 +1,5 @@
+using Mediator;
 using SensorRules.Application.Abstractions.External;
-using SensorRules.Application.Abstractions.Messaging;
 using SensorRules.Application.Services.Processing;
 
 namespace SensorRules.Application.Commands.ProcessReadings;
@@ -11,7 +11,7 @@ namespace SensorRules.Application.Commands.ProcessReadings;
 internal sealed class ProcessReadingsCommandHandler(IDataSourceFactory sources, ReadingProcessingService processing)
     : ICommandHandler<ProcessReadingsCommand, ProcessReadingsResult>
 {
-    public async Task<ProcessReadingsResult> HandleAsync(ProcessReadingsCommand command, CancellationToken cancellationToken = default)
+    public async ValueTask<ProcessReadingsResult> Handle(ProcessReadingsCommand command, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(command);
 

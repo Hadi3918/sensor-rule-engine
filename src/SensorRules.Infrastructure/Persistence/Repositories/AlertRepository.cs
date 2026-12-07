@@ -51,14 +51,8 @@ public sealed class AlertRepository(SensorRulesDbContext db) : IAlertRepository
         return new AlertChanges(raised, updated, unchanged, existing.Count);
     }
 
-    public async Task<IReadOnlyList<Alert>> GetAllAsync(CancellationToken cancellationToken = default)
-    {
-        var rows = await db.Alerts.AsNoTracking()
-            .OrderBy(a => a.StartTicks).ThenBy(a => a.AlertId)
-            .ToListAsync(cancellationToken)
-            .ConfigureAwait(false);
-        return rows.Select(ToAlert).ToList();
-    }
+    public Task<IReadOnlyList<Alert>> GetAllAsync(CancellationToken cancellationToken = default) =>
+        FindAsync(new AlertFilter(), cancellationToken);
 
     public Task<int> CountAsync(CancellationToken cancellationToken = default) => db.Alerts.CountAsync(cancellationToken);
 
@@ -99,23 +93,13 @@ public sealed class AlertRepository(SensorRulesDbContext db) : IAlertRepository
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var query = db.Alerts.AsNoTracking();
-        if (filter.DeviceId is { } deviceId)
-        {
-            query = query.Where(a => a.DeviceId == deviceId);
-        }
-
-        if (filter.Metric is { } metric)
-        {
-            query = query.Where(a => a.Metric == metric);
-        }
-
-        if (filter.RuleId is { } ruleId)
-        {
-            query = query.Where(a => a.RuleId == ruleId);
-        }
-
-        var rows = await query.OrderBy(a => a.StartTicks).ThenBy(a => a.AlertId).ToListAsync(cancellationToken).ConfigureAwait(false);
-        return rows.Select(AlertRepository.ToAlert).ToList();
+        var rows = await db.Alerts.AsNoTracking()
+            .WhereIf(filter.DeviceId is not null, a => a.DeviceId == filter.DeviceId)
+            .WhereIf(filter.Metric is not null, a => a.Metric == filter.Metric)
+            .WhereIf(filter.RuleId is not null, a => a.RuleId == filter.RuleId)
+            .OrderBy(a => a.StartTicks).ThenBy(a => a.AlertId)
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+        return rows.Select(ToAlert).ToList();
     }
 }

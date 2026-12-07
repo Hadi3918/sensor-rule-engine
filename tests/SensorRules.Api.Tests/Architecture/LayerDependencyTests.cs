@@ -65,16 +65,17 @@ public sealed class LayerDependencyTests
     }
 
     [Fact]
-    public void Endpoint_parameters_are_application_or_framework_types()
+    public void Endpoints_take_only_the_mediator_and_framework_types()
     {
         var endpoints = Load(ApiLayer).GetType("SensorRules.Api.Endpoints.ApiEndpoints", throwOnError: true)!;
-        var parameterAssemblies = endpoints
+        var parameterTypes = endpoints
             .GetMethods(BindingFlags.NonPublic | BindingFlags.Static)
             .SelectMany(method => method.GetParameters())
-            .Select(parameter => parameter.ParameterType.Assembly.GetName().Name)
+            .Select(parameter => parameter.ParameterType)
             .ToList();
 
-        parameterAssemblies.Should().Contain(ApplicationLayer).And.NotContain([DomainLayer, InfrastructureLayer]);
+        parameterTypes.Should().Contain(typeof(Mediator.ISender));
+        parameterTypes.Select(type => type.Assembly.GetName().Name).Should().NotContain([DomainLayer, InfrastructureLayer]);
     }
 
     private static List<string> ReferencedAssemblyNames(string assemblyName) =>

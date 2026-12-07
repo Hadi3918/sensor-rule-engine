@@ -1,11 +1,11 @@
-using SensorRules.Application.Abstractions.Messaging;
+using Mediator;
 using SensorRules.Domain.Repositories;
 
 namespace SensorRules.Application.Queries.GetAlerts;
 
 internal sealed class GetAlertsQueryHandler(IAlertRepository alerts) : IQueryHandler<GetAlertsQuery, AlertsResponse>
 {
-    public async Task<AlertsResponse> HandleAsync(GetAlertsQuery query, CancellationToken cancellationToken = default)
+    public async ValueTask<AlertsResponse> Handle(GetAlertsQuery query, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(query);
 

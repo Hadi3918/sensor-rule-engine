@@ -137,35 +137,16 @@ public sealed class ReadingRepository(SensorRulesDbContext db) : IReadingReposit
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var query = db.Readings.AsNoTracking();
-        if (filter.DeviceId is { } deviceId)
-        {
-            query = query.Where(r => r.DeviceId == deviceId);
-        }
+        int? status = (int?)filter.Status;
+        long? fromTicks = filter.From is { } from ? Ticks.From(from) : null;
+        long? toTicks = filter.To is { } to ? Ticks.From(to) : null;
 
-        if (filter.Metric is { } metric)
-        {
-            query = query.Where(r => r.Metric == metric);
-        }
-
-        if (filter.Status is { } status)
-        {
-            query = query.Where(r => r.Status == (int)status);
-        }
-
-        if (filter.From is { } from)
-        {
-            var fromTicks = Ticks.From(from);
-            query = query.Where(r => r.TsTicks >= fromTicks);
-        }
-
-        if (filter.To is { } to)
-        {
-            var toTicks = Ticks.From(to);
-            query = query.Where(r => r.TsTicks < toTicks);
-        }
-
-        var rows = await query
+        var rows = await db.Readings.AsNoTracking()
+            .WhereIf(filter.DeviceId is not null, r => r.DeviceId == filter.DeviceId)
+            .WhereIf(filter.Metric is not null, r => r.Metric == filter.Metric)
+            .WhereIf(status is not null, r => r.Status == status)
+            .WhereIf(fromTicks is not null, r => r.TsTicks >= fromTicks)
+            .WhereIf(toTicks is not null, r => r.TsTicks < toTicks)
             .OrderBy(r => r.DeviceId).ThenBy(r => r.Metric).ThenBy(r => r.TsTicks).ThenBy(r => r.Seq)
             .Take(filter.Limit)
             .ToListAsync(cancellationToken)

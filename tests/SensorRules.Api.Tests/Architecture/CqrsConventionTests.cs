@@ -1,4 +1,4 @@
-using SensorRules.Application.Abstractions.Messaging;
+using Mediator;
 using SensorRules.Domain.Entities;
 using static SensorRules.Api.Tests.Architecture.SourceTree;
 

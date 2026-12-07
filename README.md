@@ -83,9 +83,9 @@ no package references at all.
 | **Domain** | `Entities/` (`SensorReading`, `Rule`, `RuleEvaluation`, `Alert`, `ProcessingRun`, each an `IEntity<TId>`), `ValueObjects/` (`ReadingKey`, `SeriesKey`, `RuleId`, `AlertId`, …), `Repositories/` (`IReadingRepository`, `IRuleEvaluationRepository`, `IAlertRepository`, `IProcessingRunRepository`, `IUnitOfWork`), and the domain logic: validation, deduplication, operators, `RuleEngine`, `AlertCooldownPolicy`, aggregation. |
 | **Application** | `Commands/ProcessReadings`, `Queries/GetAggregates`, `Queries/GetAlerts`, `Queries/GetReadings`: each has a message, exactly one handler, and its response objects. `Services/` (`IngestionService`, `RuleSetService`, `ReadingProcessingService`) work through the domain repositories. `Abstractions/External` defines what the application needs from outside (`IReadingSource`, `IRuleSource`, `IDataSourceFactory`). |
 | **Infrastructure** | `Persistence/Repositories` implements the domain repositories with EF Core over SQLite. `Persistence/Models` holds the table rows. `ExternalServices/Files` reads the JSONL and JSON files. |
-| **Api** | Endpoints and the CLI only build a command or query, send it through `IDispatcher`, and map the result to HTTP (`200` or `400` ProblemDetails) or to an exit code. Response objects come from the Application layer. |
+| **Api** | Endpoints and the CLI only build a command or query, send it through Mediator's `ISender`, and map the result to HTTP (`200` or `400` ProblemDetails) or to an exit code. Response objects come from the Application layer. |
 
-**Request flow:** `GET /api/v1/aggregates` → `GetAggregatesQuery` → `IDispatcher.QueryAsync` →
+**Request flow:** `GET /api/v1/aggregates` → `GetAggregatesQuery` → `ISender.Send` →
 `GetAggregatesQueryHandler` (validates the input, reads through `IReadingRepository`, aggregates with the domain
 `BucketAggregator`) → `Result<AggregatesResponse>` → `200`, or `400` with per-parameter errors.
 
@@ -95,9 +95,10 @@ never write.
 
 Design notes:
 
-- **Dispatcher.** A small in-house dispatcher (`Application/Messaging/Dispatcher.cs`, about 50 lines) resolves
-  the single handler for each message from DI. Handlers are registered by scanning the assembly. MediatR would do
-  the same, but its recent versions have a commercial licence, and four messages do not need a pipeline library.
+- **Mediator.** Commands, queries and handlers use the [Mediator](https://github.com/martinothamar/Mediator)
+  library (MIT). Its source generator writes the handler registrations and dispatch code at compile time, so there
+  is no reflection at runtime, and a message without a handler is a build diagnostic. MediatR was not used because
+  its recent versions need a commercial licence.
 - **Separate persistence models.** Repositories map between domain entities and EF rows (`ReadingRow`,
   `AlertRow`, …). This keeps the domain free of persistence concerns: timestamps are stored as UTC ticks so SQLite
   sorts and compares them correctly, and rows have surrogate keys and indexes the domain does not need to know about.
@@ -323,8 +324,8 @@ tests assert them, including violations per rule (`R-PRESS-PUMP02-SUST` 75, `R-V
 - **SQLite and a single process.** One writer at a time, which suits a CLI batch. A server deployment would move
   to PostgreSQL (the repositories are the only code that changes) and to migrations.
 - **No authentication or paging cursors** on the read API (only `limit`); out of scope for the task.
-- **No message bus or pipeline behaviours** in the dispatcher. Logging and validation are done in the handlers
-  directly; cross-cutting behaviours could be added in `Dispatcher` if more messages appear.
+- **No pipeline behaviours.** Logging and validation are done in the handlers directly. If more messages
+  appear, cross-cutting concerns could move into Mediator pipeline behaviours.
 
 ## 12. AI tool usage disclosure
 

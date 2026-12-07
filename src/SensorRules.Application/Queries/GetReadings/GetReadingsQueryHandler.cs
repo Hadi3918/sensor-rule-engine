@@ -1,4 +1,4 @@
-using SensorRules.Application.Abstractions.Messaging;
+using Mediator;
 using SensorRules.Application.Common;
 using SensorRules.Domain.Repositories;
 using SensorRules.Domain.ValueObjects;
@@ -10,7 +10,7 @@ internal sealed class GetReadingsQueryHandler(IReadingRepository readings) : IQu
     public const int DefaultLimit = 100;
     public const int MaxLimit = 1_000;
 
-    public async Task<Result<ReadingsResponse>> HandleAsync(GetReadingsQuery query, CancellationToken cancellationToken = default)
+    public async ValueTask<Result<ReadingsResponse>> Handle(GetReadingsQuery query, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(query);
 

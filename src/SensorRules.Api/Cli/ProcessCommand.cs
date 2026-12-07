@@ -1,6 +1,6 @@
+using Mediator;
 using Microsoft.Extensions.Options;
 using SensorRules.Api.Hosting;
-using SensorRules.Application.Abstractions.Messaging;
 using SensorRules.Application.Commands.ProcessReadings;
 
 namespace SensorRules.Api.Cli;
@@ -17,9 +17,9 @@ internal static class ProcessCommand
         var options = services.GetRequiredService<IOptions<SensorRulesHostOptions>>().Value;
 
         await using var scope = services.CreateAsyncScope();
-        var dispatcher = scope.ServiceProvider.GetRequiredService<IDispatcher>();
-        return await dispatcher
-            .SendAsync(new ProcessReadingsCommand(options.InputPath, options.RulesPath), cancellationToken)
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+        return await sender
+            .Send(new ProcessReadingsCommand(options.InputPath, options.RulesPath), cancellationToken)
             .ConfigureAwait(false);
     }
 

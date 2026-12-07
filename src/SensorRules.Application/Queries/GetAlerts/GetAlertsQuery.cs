@@ -1,4 +1,4 @@
-using SensorRules.Application.Abstractions.Messaging;
+using Mediator;
 
 namespace SensorRules.Application.Queries.GetAlerts;
 

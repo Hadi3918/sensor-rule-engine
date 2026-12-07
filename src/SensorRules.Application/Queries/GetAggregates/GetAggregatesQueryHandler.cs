@@ -1,4 +1,4 @@
-using SensorRules.Application.Abstractions.Messaging;
+using Mediator;
 using SensorRules.Application.Common;
 using SensorRules.Domain.Aggregation;
 using SensorRules.Domain.Repositories;
@@ -14,7 +14,7 @@ namespace SensorRules.Application.Queries.GetAggregates;
 internal sealed class GetAggregatesQueryHandler(IReadingRepository readings)
     : IQueryHandler<GetAggregatesQuery, Result<AggregatesResponse>>
 {
-    public async Task<Result<AggregatesResponse>> HandleAsync(GetAggregatesQuery query, CancellationToken cancellationToken = default)
+    public async ValueTask<Result<AggregatesResponse>> Handle(GetAggregatesQuery query, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(query);
 

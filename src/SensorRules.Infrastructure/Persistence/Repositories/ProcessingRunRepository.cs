@@ -1,8 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using SensorRules.Application.Abstractions.External;
 using SensorRules.Domain.Entities;
 using SensorRules.Domain.Repositories;
-using SensorRules.Domain.ValueObjects;
 using SensorRules.Infrastructure.Persistence.Models;
 
 namespace SensorRules.Infrastructure.Persistence.Repositories;
