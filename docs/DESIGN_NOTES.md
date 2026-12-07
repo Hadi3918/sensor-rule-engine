@@ -1,12 +1,13 @@
-# Sensor Ingestion, Stateful Rule Engine & Alerting
-n> Detailed notes moved out of the README: run instructions, data handling, rule semantics, idempotency, the real processing report, trade-offs and the AI usage disclosure. The README itself covers only the architecture, technology and database decisions.
+# Sensor Ingestion, Stateful Rule Engine & Alerting — Design Notes
+
+> Detailed notes moved out of the README: run instructions, data handling, rule semantics, idempotency, the real processing report, trade-offs and the AI usage disclosure. The README itself covers only the architecture, technology and database decisions.
 
 A .NET 8 backend that reads sensor readings from a JSON Lines file, removes duplicate and invalid records,
 checks each reading against seed rules (including the stateful `SustainedAbove` operator), raises alerts with a
 cooldown, and serves bucketed aggregates of the acceptable readings over HTTP. Re-running the same input is
 idempotent.
 
-Planning documents (in Persian): [docs/PRD.md](PRD.md) · [docs/IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+Planning documents (in Persian): [PRD.md](PRD.md) · [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 
 ## Contents
 
