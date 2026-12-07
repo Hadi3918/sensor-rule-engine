@@ -1,4 +1,5 @@
 ﻿using SensorRules.Api.Cli;
+using SensorRules.Api.Endpoints;
 using SensorRules.Api.Hosting;
 using SensorRules.Infrastructure;
 
@@ -65,6 +66,7 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).ExcludeFromDescription();
+app.MapSensorRulesApi();
 
 await app.RunAsync();
 return ProcessCommand.Succeeded;
