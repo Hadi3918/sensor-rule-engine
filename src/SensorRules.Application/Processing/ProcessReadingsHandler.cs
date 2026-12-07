@@ -86,6 +86,10 @@ public sealed partial class ProcessReadingsHandler(
         var totals = await readings.GetTotalsAsync(cancellationToken).ConfigureAwait(false);
         var storedAlerts = await alerts.CountAsync(cancellationToken).ConfigureAwait(false);
 
+        LogRunCompleted(
+            runId, source.Description, inserted.Count, ingested.Readings.Count - inserted.Count, ingested.Statistics.TotalRejected,
+            ingested.Statistics.DuplicatesRemoved, tally.Series, tally.Unacceptable, tally.Alerts.Raised.Count);
+
         return new ProcessingOutcome(
             runId,
             ingested.Statistics,
@@ -175,6 +179,14 @@ public sealed partial class ProcessReadingsHandler(
 
     [LoggerMessage(EventId = 3006, Level = LogLevel.Information, Message = "{Count} stored alert(s) on {Series} no longer apply and were removed")]
     private partial void LogAlertsRemoved(int count, SeriesKey series);
+
+    [LoggerMessage(
+        EventId = 3000,
+        Level = LogLevel.Information,
+        Message = "Run {RunId} on {Source} completed: {NewReadings} new readings, {AlreadyStored} already stored, {Rejected} rejected, "
+            + "{Duplicates} duplicates, {Series} series evaluated, {Unacceptable} unacceptable, {AlertsRaised} alerts raised")]
+    private partial void LogRunCompleted(
+        Guid runId, string source, int newReadings, int alreadyStored, int rejected, int duplicates, int series, int unacceptable, int alertsRaised);
 
     private sealed class Tally
     {
