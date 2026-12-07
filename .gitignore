@@ -482,3 +482,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local SQLite database created by the app
+data/*.db
+data/*.db-shm
+data/*.db-wal

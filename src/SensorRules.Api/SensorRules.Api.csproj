@@ -1,4 +1,9 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- The Web SDK runs from the project folder; keep the caller's folder so relative data paths work from the repo root. -->
+    <RunWorkingDirectory>$(MSBuildStartupDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\SensorRules.Application\SensorRules.Application.csproj" />
