@@ -83,7 +83,7 @@ public sealed class JsonFileRuleSourceTests : IDisposable
     {
         var definitions = await new JsonFileRuleSource(TestData.RulesPath).LoadAsync();
 
-        definitions.Should().HaveCount(10);
+        definitions.Should().HaveCount(11);
         definitions.Should().OnlyContain(d => d.FormatError == null);
     }
 

@@ -17,6 +17,16 @@
     "deviceId": "FAN-03",
     "operator": "SustainedAbove",
     "threshold": 4.5,
+    "durationSeconds": 20
+  },
+  {
+    "id": "R-PRESS-COMP01-SUST",
+    "name": "Compressor overpressure sustained",
+    "enabled": true,
+    "metric": "pressure",
+    "deviceId": "COMP-01",
+    "operator": "SustainedAbove",
+    "threshold": 5.0,
     "durationSeconds": 30
   },
   {
