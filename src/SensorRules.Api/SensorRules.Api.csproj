@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SensorRules.Application\SensorRules.Application.csproj" />
+    <ProjectReference Include="..\SensorRules.Infrastructure\SensorRules.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SensorRules.Api.Tests" />
+  </ItemGroup>
+
+</Project>

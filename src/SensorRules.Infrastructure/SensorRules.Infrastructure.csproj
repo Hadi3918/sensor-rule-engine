@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SensorRules.Application\SensorRules.Application.csproj" />
+  </ItemGroup>
+
+</Project>
